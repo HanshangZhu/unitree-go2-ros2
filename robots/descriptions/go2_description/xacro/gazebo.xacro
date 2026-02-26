@@ -123,6 +123,7 @@
         <self_collide>1</self_collide>
         <kp>10000.0</kp>
         <kd>1.0</kd>
+        <minDepth>0.001</minDepth>
     </gazebo>
 
     <!-- FR leg -->
@@ -148,6 +149,7 @@
         <self_collide>1</self_collide>
         <kp>10000.0</kp>
         <kd>1.0</kd>
+        <minDepth>0.001</minDepth>
     </gazebo>
 
     <!-- RL leg -->
@@ -173,6 +175,7 @@
         <self_collide>1</self_collide>
         <kp>10000.0</kp>
         <kd>1.0</kd>
+        <minDepth>0.001</minDepth>
     </gazebo>
 
     <!-- RR leg -->
@@ -198,6 +201,7 @@
         <self_collide>1</self_collide>
         <kp>10000.0</kp>
         <kd>1.0</kd>
+        <minDepth>0.001</minDepth>
     </gazebo>
 
 </robot>

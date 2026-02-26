@@ -10,8 +10,13 @@ from launch.actions import (DeclareLaunchArgument, ExecuteProcess,
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, LaunchConfiguration, PythonExpression
-
-
+from launch import LaunchDescription
+from launch.actions import (DeclareLaunchArgument, ExecuteProcess,
+                            IncludeLaunchDescription, RegisterEventHandler)
+from launch.event_handlers import OnProcessExit
+from launch.conditions import IfCondition
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import Command, LaunchConfiguration, PythonExpression
 def generate_launch_description():
 
     robot_name = LaunchConfiguration("robot_name")
@@ -145,7 +150,15 @@ def generate_launch_description():
         output='screen'
     )
 
-    # joint_group_position_controller
+
+    # Register event handlers to load controllers AFTER spawn completes
+    spawn_callback = RegisterEventHandler(
+        event_handler=OnProcessExit(
+            target_action=start_gazebo_spawner_cmd,
+            on_exit=[load_joint_state_controller, load_joint_trajectory_effort_controller],
+        )
+    )
+
     return LaunchDescription(
         [
             declare_robot_name,
@@ -164,9 +177,8 @@ def generate_launch_description():
             start_gazebo_server_cmd,
             start_gazebo_client_cmd,
             start_gazebo_spawner_cmd,
-            load_joint_state_controller,
-            # load_joint_trajectory_position_controller
-            load_joint_trajectory_effort_controller,
+            # Controllers are now loaded via callback
+            spawn_callback,
             contact_sensor
         ]
     )
